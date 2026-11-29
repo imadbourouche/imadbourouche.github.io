@@ -30,6 +30,9 @@ const t = {
         experience: 'Experience',
         about: 'About',
         rss: 'RSS feed',
+        recent: 'Recent writing',
+        allPosts: 'All articles →',
+        writingDescription: `Articles by ${NAME} about software engineering, backend systems, and things learned along the way.`,
         empty: "I'm working on writing my first articles.",
         back: '← Back to home',
         switchLabel: 'FR',
@@ -77,6 +80,9 @@ const t = {
         experience: 'Expérience',
         about: 'À propos',
         rss: 'Flux RSS',
+        recent: 'Articles récents',
+        allPosts: 'Tous les articles →',
+        writingDescription: `Articles de ${NAME} sur l'ingénierie logicielle, les systèmes backend et ce que j'apprends en chemin.`,
         empty: 'Je travaille sur mes premiers articles.',
         back: "← Retour à l'accueil",
         switchLabel: 'EN',
@@ -231,10 +237,11 @@ function Layout({ lang, altPath, children }: { lang: Lang; altPath: string; chil
             <header className="site-header">
                 <a href={`${p}/`} className="site-name">{NAME}</a>
                 <nav>
-                    <a href={`${p}/`}>{s.writing}</a>
+                    <a href={`${p}/writing/`}>{s.writing}</a>
                     <a href={`${p}/experience/`}>{s.experience}</a>
                     <a href={`${p}/about/`}>{s.about}</a>
                     <a href={altPath} hrefLang={lang === 'en' ? 'fr' : 'en'} title={s.switchTitle} className="lang">{s.switchLabel}</a>
+                    <button id="theme-toggle" type="button" className="theme-toggle" hidden aria-label="Toggle dark mode" />
                 </nav>
             </header>
             <main>{children}</main>
@@ -242,33 +249,55 @@ function Layout({ lang, altPath, children }: { lang: Lang; altPath: string; chil
     );
 }
 
+const HOME_POSTS = 5;
+
+function PostList({ lang, limit }: { lang: Lang; limit?: number }) {
+    const list = posts.filter((p) => p.lang === lang).slice(0, limit);
+    if (!list.length) return <p>{t[lang].empty}</p>;
+    return (
+        <ul className="plain-list">
+            {list.map((p) => (
+                <li key={p.slug}>
+                    <a href={postPath(p)} className="post-link">{p.title}</a>
+                    <time className="post-date muted" dateTime={p.date}>{formatDate(p.date, lang)}</time>
+                </li>
+            ))}
+        </ul>
+    );
+}
+
+const RssLink = ({ lang }: { lang: Lang }) => (
+    <p className="small"><a href={`${prefix(lang)}/rss.xml`} className="quiet">{t[lang].rss}</a></p>
+);
+
 function Home({ lang }: { lang: Lang }) {
     const s = t[lang];
-    const list = posts.filter((p) => p.lang === lang);
+    const hasMore = posts.filter((p) => p.lang === lang).length > HOME_POSTS;
     return (
         <>
             <section className="intro">
                 {s.intro}
-                <p>
+                <p className="profile-links">
                     <a href={LINKEDIN} {...newTab}>LinkedIn</a> · <a href={GITHUB} {...newTab}>GitHub</a> ·{' '}
                     <a href={CV} {...newTab}>CV</a>
                 </p>
             </section>
             <section id="writing">
-                <h2>{s.writing}</h2>
-                {list.length ? (
-                    <ul className="plain-list">
-                        {list.map((p) => (
-                            <li key={p.slug}>
-                                <a href={postPath(p)} className="post-link">{p.title}</a> <span className="muted">— <time dateTime={p.date}>{formatDate(p.date, lang)}</time></span>
-                            </li>
-                        ))}
-                    </ul>
-                ) : (
-                    <p>{s.empty}</p>
-                )}
-                <p className="small"><a href={`${prefix(lang)}/rss.xml`} className="quiet">{s.rss}</a></p>
+                <h2>{s.recent}</h2>
+                <PostList lang={lang} limit={HOME_POSTS} />
+                {hasMore && <p><a href={`${prefix(lang)}/writing/`}>{s.allPosts}</a></p>}
+                <RssLink lang={lang} />
             </section>
+        </>
+    );
+}
+
+function WritingPage({ lang }: { lang: Lang }) {
+    return (
+        <>
+            <h1>{t[lang].writing}</h1>
+            <PostList lang={lang} />
+            <RssLink lang={lang} />
         </>
     );
 }
@@ -374,7 +403,7 @@ function head(o: { lang: Lang; title: string; description: string; path: string;
 
 /** All URLs to prerender. Each one becomes <path>/index.html; '/404' becomes 404.html. */
 export const routes = () => [
-    ...['/', '/experience/', '/about/'].flatMap((r) => [r, '/fr' + r]),
+    ...['/', '/writing/', '/experience/', '/about/'].flatMap((r) => [r, '/fr' + r]),
     ...posts.map(postPath),
     '/404',
 ];
@@ -388,7 +417,7 @@ export function renderPage(path: string, template: string): string | null {
     let page: { head: string; body: ReactNode; altPath: string };
 
     const post = posts.find((p) => postPath(p) === path);
-    if (rest === '/' || rest === '/experience/' || rest === '/about/') {
+    if (rest === '/' || rest === '/writing/' || rest === '/experience/' || rest === '/about/') {
         const altPath = otherPrefix + rest;
         const meta = {
             '/': {
@@ -397,6 +426,7 @@ export function renderPage(path: string, template: string): string | null {
                 body: <Home lang={lang} />,
                 jsonLd: { '@context': 'https://schema.org', ...person },
             },
+            '/writing/': { title: `${s.writing} — ${NAME}`, description: s.writingDescription, body: <WritingPage lang={lang} />, jsonLd: undefined },
             '/experience/': { title: `${s.experience} — ${NAME}`, description: s.experienceDescription, body: <ExperiencePage lang={lang} />, jsonLd: undefined },
             '/about/': {
                 title: `${s.about} — ${NAME}`,
@@ -433,7 +463,7 @@ export function renderPage(path: string, template: string): string | null {
     }
     const body = renderToStaticMarkup(<Layout lang={lang} altPath={page.altPath}>{page.body}</Layout>);
     return template
-        .replace('<html lang="en">', `<html lang="${lang}">`)
+        .replace('<html lang="en"', `<html lang="${lang}"`)
         .replace('<!--head-->', () => page.head)
         .replace('<!--app-->', () => body);
 }
