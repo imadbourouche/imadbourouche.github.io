@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 
 <head>
   <meta charset="UTF-8" />
@@ -7,8 +7,10 @@
   <meta name="google-site-verification" content="Gqqq6yIfFbkoZ2KXpG6K_Jen2-Ub5_hgE9yGaKC7ZmM" />
   <meta name="author" content="Imad Bourouche" />
   <link rel="icon" type="image/webp" href="/favicon.webp" />
+  <!-- Dark mode by default; apply a saved "light" choice before the page paints. -->
+  <script>try { if (localStorage.getItem('theme') === 'light') document.documentElement.dataset.theme = 'light'; } catch (e) {}</script>
   <!-- Redirect links from the old single-page site (/#/blog/<slug>, /#/experience, ...) to the new URLs. -->
-  <script>var h = location.hash, old = { '#/experience': '/experience/', '#/contact': '/about/', '#/projects': '/about/', '#/blog': '/' };
+  <script>var h = location.hash, old = { '#/experience': '/experience/', '#/contact': '/about/', '#/projects': '/about/', '#/blog': '/writing/' };
     if (h.startsWith('#/blog/')) location.replace('/writing/' + h.slice(7) + '/'); else if (old[h]) location.replace(old[h]);</script>
   <title>Imad Bourouche — Software Engineer</title>
     <meta name="description" content="Imad Bourouche is a software engineer based in France focused on backend and full-stack development, interested in payment systems, distributed systems, databases, performance optimization, and reliable software." />
@@ -29,11 +31,18 @@
     <link rel="alternate" hreflang="fr" href="https://imadbourouche.site/fr/" />
     <link rel="alternate" hreflang="x-default" href="https://imadbourouche.site/" />
     <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Imad Bourouche","url":"https://imadbourouche.site/","jobTitle":"Software Engineer","address":{"@type":"PostalAddress","addressLocality":"Montpellier","addressCountry":"France"},"sameAs":["https://github.com/imadbourouche","https://www.linkedin.com/in/imadbourouche/","https://x.com/imadbourouche_"]}</script>
-  <link rel="stylesheet" crossorigin href="/assets/index-CJmirTgh.css">
+  <link rel="stylesheet" crossorigin href="/assets/index-Bbgx-I2M.css">
 </head>
 
 <body>
-  <header class="site-header"><a href="/" class="site-name">Imad Bourouche</a><nav><a href="/">Writing</a><a href="/experience/">Experience</a><a href="/about/">About</a><a href="/fr/" hrefLang="fr" title="Lire en français" class="lang">FR</a></nav></header><main><section class="intro"><p>Hi, I&#x27;m Imad.</p><p>I&#x27;m a software engineer based in France, with a strong focus on backend and full-stack development. I&#x27;m interested in payment systems, distributed systems, databases, performance optimization, and building reliable software.</p><p>I write about things I learn while working on and exploring software systems.</p><p><a href="https://www.linkedin.com/in/imadbourouche/" target="_blank" rel="noopener noreferrer">LinkedIn</a> · <a href="https://github.com/imadbourouche" target="_blank" rel="noopener noreferrer">GitHub</a> · <a href="https://drive.google.com/file/d/1DCwsibEeTw-TkpDOon1mms89tpOrYYu_/view?usp=sharing" target="_blank" rel="noopener noreferrer">CV</a></p></section><section id="writing"><h2>Writing</h2><ul class="plain-list"><li><a href="/writing/notes-sharing-system/" class="post-link">Building a note sharing system for free</a> <span class="muted">— <time dateTime="2026-01-21">January 21, 2026</time></span></li></ul><p class="small"><a href="/rss.xml" class="quiet">RSS feed</a></p></section></main>
+  <header class="site-header"><a href="/" class="site-name">Imad Bourouche</a><nav><a href="/writing/">Writing</a><a href="/experience/">Experience</a><a href="/about/">About</a><a href="/fr/" hrefLang="fr" title="Lire en français" class="lang">FR</a><button id="theme-toggle" type="button" class="theme-toggle" hidden="" aria-label="Toggle dark mode"></button></nav></header><main><section class="intro"><p>Hi, I&#x27;m Imad.</p><p>I&#x27;m a software engineer based in France, with a strong focus on backend and full-stack development. I&#x27;m interested in payment systems, distributed systems, databases, performance optimization, and building reliable software.</p><p>I write about things I learn while working on and exploring software systems.</p><p class="profile-links"><a href="https://www.linkedin.com/in/imadbourouche/" target="_blank" rel="noopener noreferrer">LinkedIn</a> · <a href="https://github.com/imadbourouche" target="_blank" rel="noopener noreferrer">GitHub</a> · <a href="https://drive.google.com/file/d/1DCwsibEeTw-TkpDOon1mms89tpOrYYu_/view?usp=sharing" target="_blank" rel="noopener noreferrer">CV</a></p></section><section id="writing"><h2>Recent writing</h2><ul class="plain-list"><li><a href="/writing/notes-sharing-system/" class="post-link">Building a note sharing system for free</a><time class="post-date muted" dateTime="2026-01-21">January 21, 2026</time></li></ul><p class="small"><a href="/rss.xml" class="quiet">RSS feed</a></p></section></main>
+  <script>(function () {
+    var b = document.getElementById('theme-toggle'), r = document.documentElement;
+    if (!b) return;
+    function label() { var dark = r.dataset.theme === 'dark'; b.textContent = dark ? '☀' : '☾'; b.setAttribute('aria-label', dark ? 'Switch to light mode' : 'Switch to dark mode'); b.title = b.getAttribute('aria-label'); }
+    b.hidden = false; label();
+    b.onclick = function () { r.dataset.theme = r.dataset.theme === 'dark' ? 'light' : 'dark'; try { localStorage.setItem('theme', r.dataset.theme); } catch (e) {} label(); };
+  })();</script>
 </body>
 
 </html>

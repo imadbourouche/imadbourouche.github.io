@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="dark">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="google-site-verification" content="Gqqq6yIfFbkoZ2KXpG6K_Jen2-Ub5_hgE9yGaKC7ZmM" />
+  <meta name="author" content="Imad Bourouche" />
+  <link rel="icon" type="image/webp" href="/favicon.webp" />
+  <!-- Dark mode by default; apply a saved "light" choice before the page paints. -->
+  <script>try { if (localStorage.getItem('theme') === 'light') document.documentElement.dataset.theme = 'light'; } catch (e) {}</script>
+  <!-- Redirect links from the old single-page site (/#/blog/<slug>, /#/experience, ...) to the new URLs. -->
+  <script>var h = location.hash, old = { '#/experience': '/experience/', '#/contact': '/about/', '#/projects': '/about/', '#/blog': '/writing/' };
+    if (h.startsWith('#/blog/')) location.replace('/writing/' + h.slice(7) + '/'); else if (old[h]) location.replace(old[h]);</script>
+  <title>Articles — Imad Bourouche</title>
+    <meta name="description" content="Articles de Imad Bourouche sur l'ingénierie logicielle, les systèmes backend et ce que j'apprends en chemin." />
+    <meta name="keywords" content="Imad Bourouche, Software Engineer, Backend Developer, Full Stack Developer, Montpellier, France, Java, Quarkus, Spring Boot, Ruby on Rails, Python, React, TypeScript, Distributed Systems, Databases" />
+    <link rel="canonical" href="https://imadbourouche.site/fr/writing/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://imadbourouche.site/fr/writing/" />
+    <meta property="og:title" content="Articles — Imad Bourouche" />
+    <meta property="og:description" content="Articles de Imad Bourouche sur l'ingénierie logicielle, les systèmes backend et ce que j'apprends en chemin." />
+    <meta property="og:site_name" content="Imad Bourouche" />
+    <meta property="og:locale" content="fr_FR" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:url" content="https://imadbourouche.site/fr/writing/" />
+    <meta name="twitter:title" content="Articles — Imad Bourouche" />
+    <meta name="twitter:description" content="Articles de Imad Bourouche sur l'ingénierie logicielle, les systèmes backend et ce que j'apprends en chemin." />
+    <link rel="alternate" type="application/rss+xml" title="Imad Bourouche (FR)" href="/fr/rss.xml" />
+    <link rel="alternate" hreflang="fr" href="https://imadbourouche.site/fr/writing/" />
+    <link rel="alternate" hreflang="en" href="https://imadbourouche.site/writing/" />
+    <link rel="alternate" hreflang="x-default" href="https://imadbourouche.site/writing/" />
+  <link rel="stylesheet" crossorigin href="/assets/index-Bbgx-I2M.css">
+</head>
+
+<body>
+  <header class="site-header"><a href="/fr/" class="site-name">Imad Bourouche</a><nav><a href="/fr/writing/">Articles</a><a href="/fr/experience/">Expérience</a><a href="/fr/about/">À propos</a><a href="/writing/" hrefLang="en" title="Read in English" class="lang">EN</a><button id="theme-toggle" type="button" class="theme-toggle" hidden="" aria-label="Toggle dark mode"></button></nav></header><main><h1>Articles</h1><ul class="plain-list"><li><a href="/fr/writing/notes-sharing-system/" class="post-link">Créer un système de partage de notes gratuitement</a><time class="post-date muted" dateTime="2026-01-21">21 janvier 2026</time></li></ul><p class="small"><a href="/fr/rss.xml" class="quiet">Flux RSS</a></p></main>
+  <script>(function () {
+    var b = document.getElementById('theme-toggle'), r = document.documentElement;
+    if (!b) return;
+    function label() { var dark = r.dataset.theme === 'dark'; b.textContent = dark ? '☀' : '☾'; b.setAttribute('aria-label', dark ? 'Switch to light mode' : 'Switch to dark mode'); b.title = b.getAttribute('aria-label'); }
+    b.hidden = false; label();
+    b.onclick = function () { r.dataset.theme = r.dataset.theme === 'dark' ? 'light' : 'dark'; try { localStorage.setItem('theme', r.dataset.theme); } catch (e) {} label(); };
+  })();</script>
+</body>
+
+</html>

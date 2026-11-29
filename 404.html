@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 
 <head>
   <meta charset="UTF-8" />
@@ -7,16 +7,25 @@
   <meta name="google-site-verification" content="Gqqq6yIfFbkoZ2KXpG6K_Jen2-Ub5_hgE9yGaKC7ZmM" />
   <meta name="author" content="Imad Bourouche" />
   <link rel="icon" type="image/webp" href="/favicon.webp" />
+  <!-- Dark mode by default; apply a saved "light" choice before the page paints. -->
+  <script>try { if (localStorage.getItem('theme') === 'light') document.documentElement.dataset.theme = 'light'; } catch (e) {}</script>
   <!-- Redirect links from the old single-page site (/#/blog/<slug>, /#/experience, ...) to the new URLs. -->
-  <script>var h = location.hash, old = { '#/experience': '/experience/', '#/contact': '/about/', '#/projects': '/about/', '#/blog': '/' };
+  <script>var h = location.hash, old = { '#/experience': '/experience/', '#/contact': '/about/', '#/projects': '/about/', '#/blog': '/writing/' };
     if (h.startsWith('#/blog/')) location.replace('/writing/' + h.slice(7) + '/'); else if (old[h]) location.replace(old[h]);</script>
   <title>Page not found — Imad Bourouche</title>
     <meta name="robots" content="noindex" />
-  <link rel="stylesheet" crossorigin href="/assets/index-CJmirTgh.css">
+  <link rel="stylesheet" crossorigin href="/assets/index-Bbgx-I2M.css">
 </head>
 
 <body>
-  <header class="site-header"><a href="/" class="site-name">Imad Bourouche</a><nav><a href="/">Writing</a><a href="/experience/">Experience</a><a href="/about/">About</a><a href="/fr/" hrefLang="fr" title="Lire en français" class="lang">FR</a></nav></header><main><h1>Page not found</h1><p><a href="/">← Back to home</a></p></main>
+  <header class="site-header"><a href="/" class="site-name">Imad Bourouche</a><nav><a href="/writing/">Writing</a><a href="/experience/">Experience</a><a href="/about/">About</a><a href="/fr/" hrefLang="fr" title="Lire en français" class="lang">FR</a><button id="theme-toggle" type="button" class="theme-toggle" hidden="" aria-label="Toggle dark mode"></button></nav></header><main><h1>Page not found</h1><p><a href="/">← Back to home</a></p></main>
+  <script>(function () {
+    var b = document.getElementById('theme-toggle'), r = document.documentElement;
+    if (!b) return;
+    function label() { var dark = r.dataset.theme === 'dark'; b.textContent = dark ? '☀' : '☾'; b.setAttribute('aria-label', dark ? 'Switch to light mode' : 'Switch to dark mode'); b.title = b.getAttribute('aria-label'); }
+    b.hidden = false; label();
+    b.onclick = function () { r.dataset.theme = r.dataset.theme === 'dark' ? 'light' : 'dark'; try { localStorage.setItem('theme', r.dataset.theme); } catch (e) {} label(); };
+  })();</script>
 </body>
 
 </html>

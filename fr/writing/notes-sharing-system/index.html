@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="fr" data-theme="dark">
 
 <head>
   <meta charset="UTF-8" />
@@ -7,8 +7,10 @@
   <meta name="google-site-verification" content="Gqqq6yIfFbkoZ2KXpG6K_Jen2-Ub5_hgE9yGaKC7ZmM" />
   <meta name="author" content="Imad Bourouche" />
   <link rel="icon" type="image/webp" href="/favicon.webp" />
+  <!-- Dark mode by default; apply a saved "light" choice before the page paints. -->
+  <script>try { if (localStorage.getItem('theme') === 'light') document.documentElement.dataset.theme = 'light'; } catch (e) {}</script>
   <!-- Redirect links from the old single-page site (/#/blog/<slug>, /#/experience, ...) to the new URLs. -->
-  <script>var h = location.hash, old = { '#/experience': '/experience/', '#/contact': '/about/', '#/projects': '/about/', '#/blog': '/' };
+  <script>var h = location.hash, old = { '#/experience': '/experience/', '#/contact': '/about/', '#/projects': '/about/', '#/blog': '/writing/' };
     if (h.startsWith('#/blog/')) location.replace('/writing/' + h.slice(7) + '/'); else if (old[h]) location.replace(old[h]);</script>
   <title>Créer un système de partage de notes gratuitement — Imad Bourouche</title>
     <meta name="description" content="Pourquoi j'ai construit mon propre système de partage de notes avec Obsidian, GitHub et Cloudflare Workers." />
@@ -30,11 +32,11 @@
     <link rel="alternate" hreflang="x-default" href="https://imadbourouche.site/writing/notes-sharing-system/" />
     <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Créer un système de partage de notes gratuitement","description":"Pourquoi j'ai construit mon propre système de partage de notes avec Obsidian, GitHub et Cloudflare Workers.","datePublished":"2026-01-21","inLanguage":"fr","author":{"@type":"Person","name":"Imad Bourouche","url":"https://imadbourouche.site/","jobTitle":"Software Engineer","address":{"@type":"PostalAddress","addressLocality":"Montpellier","addressCountry":"France"},"sameAs":["https://github.com/imadbourouche","https://www.linkedin.com/in/imadbourouche/","https://x.com/imadbourouche_"]},"url":"https://imadbourouche.site/fr/writing/notes-sharing-system/"}</script>
     <meta property="article:published_time" content="2026-01-21" />
-  <link rel="stylesheet" crossorigin href="/assets/index-CJmirTgh.css">
+  <link rel="stylesheet" crossorigin href="/assets/index-Bbgx-I2M.css">
 </head>
 
 <body>
-  <header class="site-header"><a href="/fr/" class="site-name">Imad Bourouche</a><nav><a href="/fr/">Articles</a><a href="/fr/experience/">Expérience</a><a href="/fr/about/">À propos</a><a href="/writing/notes-sharing-system/" hrefLang="en" title="Read in English" class="lang">EN</a></nav></header><main><article><header class="article-header"><h1>Créer un système de partage de notes gratuitement</h1><p class="muted"><time dateTime="2026-01-21">21 janvier 2026</time></p><p class="description">Pourquoi j&#x27;ai construit mon propre système de partage de notes avec Obsidian, GitHub et Cloudflare Workers.</p></header><div class="prose"><h2 id="contexte">Contexte</h2>
+  <header class="site-header"><a href="/fr/" class="site-name">Imad Bourouche</a><nav><a href="/fr/writing/">Articles</a><a href="/fr/experience/">Expérience</a><a href="/fr/about/">À propos</a><a href="/writing/notes-sharing-system/" hrefLang="en" title="Read in English" class="lang">EN</a><button id="theme-toggle" type="button" class="theme-toggle" hidden="" aria-label="Toggle dark mode"></button></nav></header><main><article><header class="article-header"><h1>Créer un système de partage de notes gratuitement</h1><p class="muted"><time dateTime="2026-01-21">21 janvier 2026</time></p><p class="description">Pourquoi j&#x27;ai construit mon propre système de partage de notes avec Obsidian, GitHub et Cloudflare Workers.</p></header><div class="prose"><h2 id="contexte">Contexte</h2>
 <p>J&#x27;ai utilisé Notion pendant des années, mais mes notes vivaient sur la plateforme de quelqu&#x27;un d&#x27;autre. Je suis passé à <a href="https://obsidian.md/">Obsidian</a>, qui stocke les notes en simples fichiers Markdown, et je les synchronise entre mes appareils avec GitHub.</p>
 <p>Il manquait encore une chose : le partage. Au travail, les documents partagés finissaient souvent avec des liens cassés ou des permissions confuses. Je voulais que mes notes restent privées par défaut, avec la possibilité d&#x27;en publier n&#x27;importe laquelle sur mon propre domaine, alors j&#x27;ai construit ce système. <em>Un exemple : <a href="https://notes.imadbourouche.site/public/Public_note.md">une note publique sur notes.imadbourouche.site</a></em></p>
 <hr/>
@@ -134,6 +136,13 @@
 <h2 id="réflexions-finales">Réflexions Finales</h2>
 <p>Construire ce système a été un projet amusant. Plus important encore, je possède maintenant mes données et j&#x27;en suis responsable (malgré l&#x27;utilisation de GitHub comme base de données 🙂).</p>
 <p>Si vous en avez assez de « louer » vos données aux grandes plateformes, je vous encourage vivement à essayer de construire votre propre petit coin du web. Ce n&#x27;est qu&#x27;une première étape, mais je continuerai à améliorer ce système et à explorer des moyens de posséder mon empreinte numérique.</p></div></article><p class="back"><a href="/fr/">← Retour à l&#x27;accueil</a></p></main>
+  <script>(function () {
+    var b = document.getElementById('theme-toggle'), r = document.documentElement;
+    if (!b) return;
+    function label() { var dark = r.dataset.theme === 'dark'; b.textContent = dark ? '☀' : '☾'; b.setAttribute('aria-label', dark ? 'Switch to light mode' : 'Switch to dark mode'); b.title = b.getAttribute('aria-label'); }
+    b.hidden = false; label();
+    b.onclick = function () { r.dataset.theme = r.dataset.theme === 'dark' ? 'light' : 'dark'; try { localStorage.setItem('theme', r.dataset.theme); } catch (e) {} label(); };
+  })();</script>
 </body>
 
 </html>
