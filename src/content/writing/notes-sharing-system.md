@@ -1,40 +1,22 @@
 ---
-
-title: "Building a note sharing system for free: Why i ditched notion for my own stack"
-
-summary: "Why i built my own note sharing system using Obsidian, GitHub, and Cloudflare Workers."
-
-date: "2026-01-21"
-
-tags: ["Obsidian", "GitHub", "Cloudflare", "Nodejs"]
-
-readTime: "5 min read"
-
+title: "Building a note sharing system for free"
+date: 2026-01-21
+description: "Why i built my own note sharing system using Obsidian, GitHub, and Cloudflare Workers."
 ---
 
 ## Context
 
-Recently, I became interested in hosting and owning my own data. I started with the basics: my notes. I had been using Notion for a long time, but I realized that I didn't truly own my data and was dependent on their platform. I needed a replacement and found [Obsidian](https://obsidian.md/), which proved to be an excellent alternative.
+I had used Notion for years, but my notes lived on someone else's platform. I switched to [Obsidian](https://obsidian.md/), which keeps notes as plain Markdown files, and synced them across devices with GitHub.
 
-With Obsidian, I could sync notes across devices using GitHub. However, at work, sharing documentation was often a pain, links would break or permissions would get messy. I wanted a solution that combined the privacy of local files with the ability to share notes publicly on my own domain whenever I wanted.
-
-So, I built this system. *Take a look at [public note at notes.imadbourouche.site](https://notes.imadbourouche.site/public/Public_note.md)*
+One thing was still missing: sharing. At work, shared docs often ended up with broken links or messy permissions. I wanted my notes to stay private by default, with the option to publish any of them on my own domain, so I built this system. *Here's an example: [a public note on notes.imadbourouche.site](https://notes.imadbourouche.site/public/Public_note.md)*
 
 ---
 
-## Why i build this ?
+## Why I built this
 
-### 1. Data Sovereignty
-
-Before this, I was using Notion. It’s a great tool, but I didn't truly "own" my data. If Notion goes down or changes its pricing, my knowledge base is at risk. By moving to a system where I use Obsidian locally and sync via GitHub, I regained full control. My notes are just `.md` files on my hard drive. No vendor lock-in.
-
-### 2. The Broken Link Problem
-
-By hosting notes on my own subdomain, I created a stable, permanent reference point. When I share a link with a colleague, they know exactly where it’s coming from, and I know that link will never expire or change.
-
-### 3. The Joy of Engineering
-
-Building tools is fun. Implementing a system that handles Markdown parsing, GitHub API integration, and Edge computing (Cloudflare Workers) was a rewarding technical challenge.
+- **Owning my data:** My notes are just `.md` files on my disk, versioned in Git. If a platform goes down or changes its pricing, I lose nothing.
+- **Stable links:** Shared notes live on my own subdomain, so a link I send a colleague points somewhere I control.
+- **The joy of engineering:** Markdown rendering, the GitHub API, and Cloudflare Workers at the edge made it a fun technical challenge.
 
 ---
 
@@ -105,26 +87,6 @@ Every architecture involves trade-offs. Here is a look at the pros and cons of t
 *   **Complexity:** Unlike Notion, if something breaks, I’m the one who has to fix the code.
 
 *   **Predictible URLs:** For now the url of the public note is predictible using the path of the note.
-
----
-
-## Possible improvements
-
-The system works, but a digital garden is never truly finished. Here is what I’m planning to add:
-
-* [ ] **Add UI to show version history:** adding a UI to show version history of the folder/note using github API.
-
-* [ ] **Global Search:** Using the GitHub search API or a lightweight indexing tool to allow me or users to search through my public/private notes.
-
-* [ ] **Theme Toggling:** A proper Dark/Light mode for better readability.
-
-* [ ] **Interactive Callouts:** Adding support for Obsidian-style "admonitions" or "alerts" in the HTML rendering.
-
-* [ ] **Alerting and observability system:** Implementing an observability system to handle logs and alerting.
-
-* [ ] **Notes replication and buckup:** Implementing a system to replicate notes to a private Gitlab repository.
-
-* [ ] **Add url randomization:** Add url randomization to make it more secure for public notes.
 
 ---
 

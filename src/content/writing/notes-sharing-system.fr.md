@@ -1,40 +1,22 @@
 ---
-
-title: "Créer un système de partage de notes gratuitement : Pourquoi j'ai abandonné Notion pour ma propre stack"
-
-summary: "Pourquoi j'ai construit mon propre système de partage de notes avec Obsidian, GitHub et Cloudflare Workers."
-
-date: "2026-01-21"
-
-tags: ["Obsidian", "GitHub", "Cloudflare", "Nodejs"]
-
-readTime: "5 min de lecture"
-
+title: "Créer un système de partage de notes gratuitement"
+date: 2026-01-21
+description: "Pourquoi j'ai construit mon propre système de partage de notes avec Obsidian, GitHub et Cloudflare Workers."
 ---
 
 ## Contexte
 
-Récemment, je me suis intéressé à l'hébergement et à la propriété de mes propres données. J'ai commencé par les bases : mes notes. J'utilisais Notion depuis longtemps, mais j'ai réalisé que je ne possédais pas vraiment mes données et que j'étais dépendant de leur plateforme. J'avais besoin d'un remplacement et j'ai trouvé [Obsidian](https://obsidian.md/), qui s'est avéré être une excellente alternative.
+J'ai utilisé Notion pendant des années, mais mes notes vivaient sur la plateforme de quelqu'un d'autre. Je suis passé à [Obsidian](https://obsidian.md/), qui stocke les notes en simples fichiers Markdown, et je les synchronise entre mes appareils avec GitHub.
 
-Avec Obsidian, je pouvais synchroniser mes notes entre appareils via GitHub. Cependant, au travail, le partage de documentation était souvent pénible : les liens cassaient ou les permissions devenaient confuses. Je voulais une solution combinant la confidentialité des fichiers locaux avec la possibilité de partager des notes publiquement sur mon propre domaine quand je le souhaitais.
-
-Alors, j'ai construit ce système. *Jetez un œil à [une note publique sur notes.imadbourouche.site](https://notes.imadbourouche.site/public/Public_note.md)*
+Il manquait encore une chose : le partage. Au travail, les documents partagés finissaient souvent avec des liens cassés ou des permissions confuses. Je voulais que mes notes restent privées par défaut, avec la possibilité d'en publier n'importe laquelle sur mon propre domaine, alors j'ai construit ce système. *Un exemple : [une note publique sur notes.imadbourouche.site](https://notes.imadbourouche.site/public/Public_note.md)*
 
 ---
 
-## Pourquoi j'ai construit ça ?
+## Pourquoi j'ai construit ça
 
-### 1. Souveraineté des Données
-
-Avant, j'utilisais Notion. C'est un excellent outil, mais je ne « possédais » pas vraiment mes données. Si Notion tombe en panne ou change ses tarifs, ma base de connaissances est en danger. En passant à un système où j'utilise Obsidian localement et synchronise via GitHub, j'ai repris le contrôle total. Mes notes sont juste des fichiers `.md` sur mon disque dur. Aucun verrouillage fournisseur.
-
-### 2. Le Problème des Liens Cassés
-
-En hébergeant mes notes sur mon propre sous-domaine, j'ai créé un point de référence stable et permanent. Quand je partage un lien avec un collègue, il sait exactement d'où il vient, et je sais que ce lien n'expirera jamais et ne changera pas.
-
-### 3. Le Plaisir de l'Ingénierie
-
-Construire des outils, c'est amusant. Implémenter un système qui gère le parsing Markdown, l'intégration de l'API GitHub et le Edge computing (Cloudflare Workers) était un défi technique gratifiant.
+- **Maîtriser mes données :** mes notes sont de simples fichiers `.md` sur mon disque, versionnés avec Git. Si une plateforme tombe en panne ou change ses tarifs, je ne perds rien.
+- **Des liens stables :** les notes partagées vivent sur mon propre sous-domaine, donc un lien envoyé à un collègue pointe vers un endroit que je contrôle.
+- **Le plaisir de l'ingénierie :** le rendu Markdown, l'API GitHub et Cloudflare Workers à l'edge en ont fait un défi technique amusant.
 
 ---
 
@@ -105,26 +87,6 @@ Toute architecture implique des compromis. Voici un aperçu des avantages et inc
 *   **Complexité :** Contrairement à Notion, si quelque chose casse, c'est moi qui dois corriger le code.
 
 *   **URLs Prévisibles :** Pour l'instant, l'URL de la note publique est prévisible en utilisant le chemin de la note.
-
----
-
-## Améliorations Possibles
-
-Le système fonctionne, mais un jardin numérique n'est jamais vraiment terminé. Voici ce que je prévois d'ajouter :
-
-* [ ] **Ajouter une UI pour afficher l'historique des versions :** ajouter une interface pour afficher l'historique des versions du dossier/de la note en utilisant l'API GitHub.
-
-* [ ] **Recherche Globale :** Utiliser l'API de recherche GitHub ou un outil d'indexation léger pour me permettre ou permettre aux utilisateurs de chercher dans mes notes publiques/privées.
-
-* [ ] **Basculement de Thème :** Un mode Sombre/Clair approprié pour une meilleure lisibilité.
-
-* [ ] **Callouts Interactifs :** Ajouter le support des « admonitions » ou « alertes » style Obsidian dans le rendu HTML.
-
-* [ ] **Système d'alerting et d'observabilité :** Implémenter un système d'observabilité pour gérer les logs et l'alerting.
-
-* [ ] **Réplication et sauvegarde des notes :** Implémenter un système pour répliquer les notes vers un dépôt Gitlab privé.
-
-* [ ] **Ajouter la randomisation des URLs :** Ajouter la randomisation des URLs pour les rendre plus sécurisées pour les notes publiques.
 
 ---
 

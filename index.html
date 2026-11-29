@@ -5,56 +5,17 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="google-site-verification" content="Gqqq6yIfFbkoZ2KXpG6K_Jen2-Ub5_hgE9yGaKC7ZmM" />
-  <meta name="description"
-    content="Imad Bourouche - Software Engineer based in Montpellier, France. Specialized in Backend and Full Stack development (Java, Ruby on Rails, Python, React)." />
-  <meta name="keywords"
-    content="Software Engineer, Backend Developer, Full Stack Developer, Montpellier, Imad Bourouche, Java, Spring Boot, Ruby on Rails, React, TypeScript" />
   <meta name="author" content="Imad Bourouche" />
-
-  <!-- Open Graph / Facebook -->
-  <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://imadbourouche.site/" />
-  <meta property="og:title" content="Imad Bourouche - Software Engineer" />
-  <meta property="og:description"
-    content="Software Engineer specializing in Backend and Full Stack development. View my portfolio and projects." />
-
-  <!-- Twitter -->
-  <meta property="twitter:card" content="summary" />
-  <meta property="twitter:url" content="https://imadbourouche.site/" />
-  <meta property="twitter:title" content="Imad Bourouche - Software Engineer" />
-  <meta property="twitter:description"
-    content="Software Engineer specializing in Backend and Full Stack development. View my portfolio and projects." />
-
-  <!-- JSON-LD -->
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "Person",
-    "name": "Imad Bourouche",
-    "url": "https://imadbourouche.site/",
-    "image": "",
-    "sameAs": [
-      "https://github.com/imadbourouche",
-      "https://linkedin.com/in/imad-bourouche",
-      "https://x.com/imadeddine1337"
-    ],
-    "jobTitle": "Software Engineer",
-    "worksFor": {},
-    "address": {
-      "@type": "PostalAddress",
-      "addressLocality": "Montpellier",
-      "addressCountry": "France"
-    }
-  }
-  </script>
-  <link rel="icon" type="image/png" href="/favicon.webp">
-  <link rel="canonical" href="https://imadbourouche.site/" />
-  <title>Imad Bourouche - Software Engineer</title>
+  <link rel="icon" type="image/webp" href="/favicon.webp" />
+  <link rel="stylesheet" href="/src/style.css" />
+  <!-- Redirect links from the old single-page site (/#/blog/<slug>, /#/experience, ...) to the new URLs. -->
+  <script>var h = location.hash, old = { '#/experience': '/experience/', '#/contact': '/about/', '#/projects': '/about/', '#/blog': '/' };
+    if (h.startsWith('#/blog/')) location.replace('/writing/' + h.slice(7) + '/'); else if (old[h]) location.replace(old[h]);</script>
+  <!--head-->
 </head>
 
 <body>
-  <div id="root"></div>
-  <script type="module" src="/src/main.tsx"></script>
+  <!--app-->
 </body>
 
 </html>
