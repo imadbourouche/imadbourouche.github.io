@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Imad Bourouche</title>
+    <link>https://imadbourouche.site/fr/</link>
+    <description>Imad Bourouche est ingénieur logiciel en France, spécialisé en développement backend et full-stack, intéressé par les systèmes de paiement, les systèmes distribués, les bases de données, l'optimisation des performances et les logiciels fiables.</description>
+    <language>fr</language>
+    <atom:link href="https://imadbourouche.site/fr/rss.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Créer un système de partage de notes gratuitement</title>
+      <link>https://imadbourouche.site/fr/writing/notes-sharing-system/</link>
+      <guid>https://imadbourouche.site/fr/writing/notes-sharing-system/</guid>
+      <pubDate>Wed, 21 Jan 2026 00:00:00 GMT</pubDate>
+      <description><![CDATA[<h2 id="contexte">Contexte</h2>
+<p>J&#x27;ai utilisé Notion pendant des années, mais mes notes vivaient sur la plateforme de quelqu&#x27;un d&#x27;autre. Je suis passé à <a href="https://obsidian.md/">Obsidian</a>, qui stocke les notes en simples fichiers Markdown, et je les synchronise entre mes appareils avec GitHub.</p>
+<p>Il manquait encore une chose : le partage. Au travail, les documents partagés finissaient souvent avec des liens cassés ou des permissions confuses. Je voulais que mes notes restent privées par défaut, avec la possibilité d&#x27;en publier n&#x27;importe laquelle sur mon propre domaine, alors j&#x27;ai construit ce système. <em>Un exemple : <a href="https://notes.imadbourouche.site/public/Public_note.md">une note publique sur notes.imadbourouche.site</a></em></p>
+<hr/>
+<h2 id="pourquoi-jai-construit-ça">Pourquoi j&#x27;ai construit ça</h2>
+<ul>
+<li><strong>Maîtriser mes données :</strong> mes notes sont de simples fichiers <code>.md</code> sur mon disque, versionnés avec Git. Si une plateforme tombe en panne ou change ses tarifs, je ne perds rien.</li>
+<li><strong>Des liens stables :</strong> les notes partagées vivent sur mon propre sous-domaine, donc un lien envoyé à un collègue pointe vers un endroit que je contrôle.</li>
+<li><strong>Le plaisir de l&#x27;ingénierie :</strong> le rendu Markdown, l&#x27;API GitHub et Cloudflare Workers à l&#x27;edge en ont fait un défi technique amusant.</li>
+</ul>
+<hr/>
+<h2 id="implémentation-technique">Implémentation Technique</h2>
+<p>Je voulais que ce système de partage de notes soit aussi simple que possible. Le système est conçu pour être « serverless » et léger. Je voulais pouvoir éditer une note sur mon téléphone ou mon ordinateur portable, que mon site web se mette à jour automatiquement, et partager facilement des notes publiquement.</p>
+<h3 id="architecture-globale">Architecture Globale</h3>
+<p><img src="https://imadbourouche.site/architecture.webp" alt="architecture" loading="lazy"/></p>
+<ol>
+<li>
+<p><strong>La Source (Obsidian) :</strong> J&#x27;écris et j&#x27;organise tout dans Obsidian. Il fournit une belle interface locale et supporte le Markdown standard. Son approche local-first garantit que mes données sont toujours accessibles, même hors ligne.</p>
+</li>
+<li>
+<p><strong>L&#x27;Hébergement (GitHub) :</strong> Quand je sauvegarde une note, je la pousse vers un dépôt GitHub privé (en utilisant le plugin Obsidian Git). Cela sert de base de données et de système de contrôle de version. GitHub offre une meilleure fiabilité et un historique granulaire des modifications par rapport à une base de données traditionnelle, et le meilleur de tout, c&#x27;est gratuit.</p>
+</li>
+<li>
+<p><strong>Le Proxy (Cloudflare Workers) :</strong> J&#x27;ai choisi Cloudflare Workers comme proxy entre GitHub et mon site web pour la performance et la simplicité. Il gère :</p>
+<ul>
+<li>L&#x27;authentification et les permissions.</li>
+<li>La récupération du fichier Markdown brut depuis l&#x27;API GitHub.</li>
+<li>Le parsing du Markdown et son rendu en HTML propre à la volée.</li>
+<li>La publication/dépublication des notes.</li>
+<li>La sécurité (stockage des clés privées) et la limitation de débit.</li>
+<li>L&#x27;exécution à la périphérie garantit une latence minimale pour quiconque accède aux notes.</li>
+</ul>
+</li>
+</ol>
+<h3 id="partage-des-notes">Partage des Notes</h3>
+<p><img src="https://imadbourouche.site/sharing-notes.webp" alt="sharing-notes" loading="lazy"/></p>
+<p>J&#x27;utilise le <strong>stockage Key-Value (KV) de Cloudflare</strong> pour gérer le statut « Publier/Dépublier » des notes.</p>
+<ul>
+<li><strong>Pourquoi KV ?</strong> Il découple le contenu (GitHub) de l&#x27;état d&#x27;accès (KV). Cela permet un basculement instantané de la visibilité et supporte nativement le Time-to-Live (TTL), ce qui est parfait pour les partages temporaires ou permanents.</li>
+</ul>
+<ol>
+<li>
+<p><strong>Publier :</strong> Quand je clique sur le bouton publier, je choisis un TTL (Time To Live). Le worker met à jour le statut de la note dans le store KV (ex : <code>blog-path: { public: true, expiresIn: 24h }</code>).</p>
+</li>
+<li>
+<p><strong>Dépublier :</strong> Quand je clique sur dépublier, le worker supprime la note du store KV, révoquant instantanément l&#x27;accès public.</p>
+</li>
+</ol>
+<hr/>
+<h2 id="analyse-de-la-conception">Analyse de la Conception</h2>
+<p>Toute architecture implique des compromis. Voici un aperçu des avantages et inconvénients de ce système :</p>
+<h3 id="les-avantages">Les Avantages</h3>
+<ul>
+<li>
+<p><strong>Ultra Rapide :</strong> Les Cloudflare Workers fonctionnent à la « périphérie » (proche de l&#x27;utilisateur), ce qui signifie une latence minimale. De plus, le niveau gratuit gère jusqu&#x27;à 100 000 requêtes par jour.</p>
+</li>
+<li>
+<p><strong>Zéro Infrastructure :</strong> Aucun serveur à patcher, aucune base de données à gérer, et un coût quasi nul.</p>
+</li>
+<li>
+<p><strong>Contrôle des Données &amp; Sécurité :</strong> Puisque la source est un dépôt GitHub privé, la seule « porte » vers mes données est le code du Worker que j&#x27;ai écrit.</p>
+</li>
+<li>
+<p><strong>Personnalisation Totale :</strong> Je contrôle le système donc je peux faire en sorte que mes notes ressemblent exactement à ce que je veux.</p>
+</li>
+<li>
+<p><strong>Offline First :</strong> Puisqu&#x27;Obsidian est local, je peux écrire sans connexion internet et synchroniser plus tard.</p>
+</li>
+<li>
+<p><strong>Historique des Versions :</strong> Git fournit un changelog complet de chaque note, quelque chose de difficile à réaliser avec des bases de données standard.</p>
+</li>
+</ul>
+<h3 id="les-inconvénients">Les Inconvénients</h3>
+<ul>
+<li>
+<p><strong>Limites de l&#x27;API :</strong> Dépendre de l&#x27;API GitHub signifie que je dois être attentif aux limites de requêtes (bien que le cache aide).</p>
+</li>
+<li>
+<p><strong>Recherche :</strong> Implémenter une recherche full-text sur toutes les notes est plus difficile dans un environnement serverless que dans une base de données traditionnelle.</p>
+</li>
+<li>
+<p><strong>Point de Défaillance Unique :</strong> Si l&#x27;API GitHub tombe en panne, le site web ne peut pas récupérer le contenu.</p>
+</li>
+<li>
+<p><strong>Pas de Collaboration en Temps Réel :</strong> Contrairement à Google Docs, plusieurs personnes ne peuvent pas modifier la même note simultanément en temps réel.</p>
+</li>
+<li>
+<p><strong>Observabilité Limitée :</strong> Actuellement, il n&#x27;y a pas de logging ou d&#x27;alerting pour notifier si le Worker échoue.</p>
+</li>
+<li>
+<p><strong>Complexité :</strong> Contrairement à Notion, si quelque chose casse, c&#x27;est moi qui dois corriger le code.</p>
+</li>
+<li>
+<p><strong>URLs Prévisibles :</strong> Pour l&#x27;instant, l&#x27;URL de la note publique est prévisible en utilisant le chemin de la note.</p>
+</li>
+</ul>
+<hr/>
+<h2 id="réflexions-finales">Réflexions Finales</h2>
+<p>Construire ce système a été un projet amusant. Plus important encore, je possède maintenant mes données et j&#x27;en suis responsable (malgré l&#x27;utilisation de GitHub comme base de données 🙂).</p>
+<p>Si vous en avez assez de « louer » vos données aux grandes plateformes, je vous encourage vivement à essayer de construire votre propre petit coin du web. Ce n&#x27;est qu&#x27;une première étape, mais je continuerai à améliorer ce système et à explorer des moyens de posséder mon empreinte numérique.</p>]]></description>
+    </item>
+  </channel>
+</rss>

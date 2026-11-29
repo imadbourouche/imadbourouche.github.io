@@ -2,8 +2,42 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://imadbourouche.site/</loc>
-    <lastmod>2025-12-13</lastmod>
-    <changefreq>monthly</changefreq>
+    <lastmod>2026-11-29</lastmod>
     <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://imadbourouche.site/fr/</loc>
+    <lastmod>2026-11-29</lastmod>
+    <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://imadbourouche.site/experience/</loc>
+    <lastmod>2026-11-29</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://imadbourouche.site/fr/experience/</loc>
+    <lastmod>2026-11-29</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://imadbourouche.site/about/</loc>
+    <lastmod>2026-11-29</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://imadbourouche.site/fr/about/</loc>
+    <lastmod>2026-11-29</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://imadbourouche.site/fr/writing/notes-sharing-system/</loc>
+    <lastmod>2026-01-21</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://imadbourouche.site/writing/notes-sharing-system/</loc>
+    <lastmod>2026-01-21</lastmod>
+    <priority>0.8</priority>
   </url>
 </urlset>
