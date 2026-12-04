@@ -258,7 +258,7 @@ function PostList({ lang, limit }: { lang: Lang; limit?: number }) {
         <ul className="plain-list">
             {list.map((p) => (
                 <li key={p.slug}>
-                    <a href={postPath(p)} className="post-link">{p.title}</a>
+                    <a href={p.link ?? postPath(p)} className="post-link">{p.title}</a>
                     <time className="post-date muted" dateTime={p.date}>{formatDate(p.date, lang)}</time>
                 </li>
             ))}
@@ -404,7 +404,7 @@ function head(o: { lang: Lang; title: string; description: string; path: string;
 /** All URLs to prerender. Each one becomes <path>/index.html; '/404' becomes 404.html. */
 export const routes = () => [
     ...['/', '/writing/', '/experience/', '/about/'].flatMap((r) => [r, '/fr' + r]),
-    ...posts.map(postPath),
+    ...posts.filter((p) => !p.link).map(postPath),
     '/404',
 ];
 
@@ -487,7 +487,7 @@ export function renderRss(lang: Lang): string {
     const items = posts
         .filter((p) => p.lang === lang)
         .map((p) => {
-            const url = SITE + postPath(p);
+            const url = p.link ?? SITE + postPath(p);
             const html = renderToStaticMarkup(<PostBody post={p} />).replace(/(src|href)="\//g, `$1="${SITE}/`);
             return `    <item>
       <title>${esc(p.title)}</title>
